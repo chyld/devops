@@ -1,17 +1,35 @@
 #!/usr/bin/env bash
-# Create a temp directory under ~/Void named MMDD.<greek letter>.<girl name> and print its path.
-# The Greek letter and girl name are random; on a collision within the same day
+# Create a temp directory under ~/Void named MMDD-HHMM.<greek|planet|element>.<girl name> and print its path.
+# Both parts are picked at random; on a collision within the same minute
 # another unused combination is picked.
 set -euo pipefail
 
 void_root="$HOME/Void"
 mkdir -p "$void_root"
 
-stamp=$(date +%m%d)
+stamp=$(date +%m%d-%H%M)
 
-letters=(
+terms=(
+  # Greek alphabet
   alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu
   nu xi omicron pi rho sigma tau upsilon phi chi psi omega
+
+  # Planets (mercury is listed under chemical elements below)
+  venus earth mars jupiter saturn uranus neptune pluto
+
+  # Chemical elements (1-118)
+  hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon
+  sodium magnesium aluminum silicon phosphorus sulfur chlorine argon potassium calcium
+  scandium titanium vanadium chromium manganese iron cobalt nickel copper zinc
+  gallium germanium arsenic selenium bromine krypton rubidium strontium yttrium zirconium
+  niobium molybdenum technetium ruthenium rhodium palladium silver cadmium indium tin
+  antimony tellurium iodine xenon cesium barium lanthanum cerium praseodymium neodymium
+  promethium samarium europium gadolinium terbium dysprosium holmium erbium thulium ytterbium
+  lutetium hafnium tantalum tungsten rhenium osmium iridium platinum gold mercury
+  thallium lead bismuth polonium astatine radon francium radium actinium thorium
+  protactinium uranium neptunium plutonium americium curium berkelium californium einsteinium fermium
+  mendelevium nobelium lawrencium rutherfordium dubnium seaborgium bohrium hassium meitnerium darmstadtium
+  roentgenium copernicium nihonium flerovium moscovium livermorium tennessine oganesson
 )
 
 names=(
@@ -29,20 +47,20 @@ names=(
 
 # Fast path: try random combinations first before enumerating all combinations.
 for ((i = 0; i < 64; i++)); do
-  letter=${letters[SRANDOM % ${#letters[@]}]}
+  term=${terms[SRANDOM % ${#terms[@]}]}
   name=${names[SRANDOM % ${#names[@]}]}
-  directory="$void_root/$stamp.$letter.$name"
+  directory="$void_root/$stamp.$term.$name"
   if mkdir "$directory" 2>/dev/null; then
     echo "$directory"
     exit 0
   fi
 done
 
-# Exhaustive fallback if the day is heavily populated.
+# Exhaustive fallback if the minute is heavily populated.
 combos=()
-for letter in "${letters[@]}"; do
+for term in "${terms[@]}"; do
   for name in "${names[@]}"; do
-    combos+=("$letter.$name")
+    combos+=("$term.$name")
   done
 done
 mapfile -t shuffled < <(printf '%s\n' "${combos[@]}" | shuf)
