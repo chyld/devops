@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Create a new Void directory and open a Ghostty window there.
+set -euo pipefail
+
+command -v ghostty >/dev/null || { echo "ghostty-void: ghostty is not on PATH" >&2; exit 1; }
+directory=$("$HOME/Scripts/mkvoid")
+exec ghostty --gtk-single-instance=false --working-directory="$directory" --title="${directory##*/}"

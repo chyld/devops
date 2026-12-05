@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Create a temp directory under ~/Void named MMDD.<greek letter>.<element>.<planet> and print its path.
-# The Greek letter, periodic table element, and planet are random; on a collision within the same day
+# Create a temp directory under ~/Void named MMDD.<greek letter>.<girl name> and print its path.
+# The Greek letter and girl name are random; on a collision within the same day
 # another unused combination is picked.
 set -euo pipefail
 
@@ -14,31 +14,24 @@ letters=(
   nu xi omicron pi rho sigma tau upsilon phi chi psi omega
 )
 
-elements=(
-  hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon
-  sodium magnesium aluminum silicon phosphorus sulfur chlorine argon potassium calcium
-  scandium titanium vanadium chromium manganese iron cobalt nickel copper zinc
-  gallium germanium arsenic selenium bromine krypton rubidium strontium yttrium zirconium
-  niobium molybdenum technetium ruthenium rhodium palladium silver cadmium indium tin
-  antimony tellurium iodine xenon cesium barium lanthanum cerium praseodymium neodymium
-  promethium samarium europium gadolinium terbium dysprosium holmium erbium thulium ytterbium
-  lutetium hafnium tantalum tungsten rhenium osmium iridium platinum gold mercury
-  thallium lead bismuth polonium astatine radon francium radium actinium thorium
-  protactinium uranium neptunium plutonium americium curium berkelium californium einsteinium fermium
-  mendelevium nobelium lawrencium rutherfordium dubnium seaborgium bohrium hassium meitnerium darmstadtium
-  roentgenium copernicium nihonium flerovium moscovium livermorium tennessine oganesson
-)
-
-planets=(
-  mercury venus earth mars jupiter saturn uranus neptune
+names=(
+  olivia emma amelia charlotte mia sophia isabella evelyn ava harper
+  camila luna eleanor violet aurora elizabeth hazel chloe nora lily
+  emily aria scarlett penelope zoe ella avery abigail mila lucy
+  layla grace riley maya willow hannah madison claire sarah stella
+  natalie audrey anna elena naomi victoria leah alice ruby julia
+  savannah brooklyn bella autumn paisley kennedy sadie gabriella kinsley allison
+  serena hailey skyler caroline cora madelyn lydia aubrey delilah clara
+  vivian piper josephine ivy quinn eva emilia samantha maria rachel
+  lauren megan jessica ashley jennifer amanda nicole katherine rebecca stephanie
+  michelle melissa amber heather tiffany brittany danielle morgan taylor brooke
 )
 
 # Fast path: try random combinations first before enumerating all combinations.
 for ((i = 0; i < 64; i++)); do
   letter=${letters[SRANDOM % ${#letters[@]}]}
-  element=${elements[SRANDOM % ${#elements[@]}]}
-  planet=${planets[SRANDOM % ${#planets[@]}]}
-  directory="$void_root/$stamp.$letter.$element.$planet"
+  name=${names[SRANDOM % ${#names[@]}]}
+  directory="$void_root/$stamp.$letter.$name"
   if mkdir "$directory" 2>/dev/null; then
     echo "$directory"
     exit 0
@@ -48,10 +41,8 @@ done
 # Exhaustive fallback if the day is heavily populated.
 combos=()
 for letter in "${letters[@]}"; do
-  for element in "${elements[@]}"; do
-    for planet in "${planets[@]}"; do
-      combos+=("$letter.$element.$planet")
-    done
+  for name in "${names[@]}"; do
+    combos+=("$letter.$name")
   done
 done
 mapfile -t shuffled < <(printf '%s\n' "${combos[@]}" | shuf)

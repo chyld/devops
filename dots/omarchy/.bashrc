@@ -22,7 +22,7 @@ alias b="cd .."
 alias g="git"
 alias d="docker"
 alias vi="nvim"
-alias cat="bat"
+alias cat="bat --style=plain --paging=never"
 alias eb="vi $HOME/.bashrc"
 
 alias    l="eza -a        --icons --group-directories-first"
