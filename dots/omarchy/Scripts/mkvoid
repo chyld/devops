@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create a temp directory under ~/Void named MMDD-HHMM.<greek|planet|element>.<girl name> and print its path.
+# Create a temp directory under ~/Void named MMDD-HHMM.<girl name>.<greek|planet|element|scientist> and print its path.
 # Both parts are picked at random; on a collision within the same minute
 # another unused combination is picked.
 set -euo pipefail
@@ -30,6 +30,35 @@ terms=(
   protactinium uranium neptunium plutonium americium curium berkelium californium einsteinium fermium
   mendelevium nobelium lawrencium rutherfordium dubnium seaborgium bohrium hassium meitnerium darmstadtium
   roentgenium copernicium nihonium flerovium moscovium livermorium tennessine oganesson
+
+  # Physicists
+  archimedes galileo newton huygens hooke pascal cavendish coulomb volta ampere
+  ohm faraday joule kelvin maxwell boltzmann hertz roentgen becquerel curie
+  tesla planck lorentz doppler kirchhoff fresnel einstein bohr rutherford meitner
+  heisenberg schrodinger dirac pauli born fermi bose raman chandrasekhar oppenheimer
+  feynman hawking higgs penrose thorne watt
+
+  # Mathematicians
+  euclid pythagoras hypatia fibonacci descartes fermat leibniz bernoulli euler bayes
+  lagrange laplace fourier gauss cauchy abel galois boole riemann cantor
+  poincare kovalevskaya hilbert noether ramanujan banach hardy godel erdos grothendieck
+  mirzakhani
+
+  # Computing & information
+  babbage lovelace turing church shannon hopper dijkstra knuth lamport
+
+  # Astronomers & cosmologists
+  hipparchus ptolemy alhazen copernicus brahe kepler cassini halley messier herschel
+  leavitt cannon hubble kuiper oort rubin sagan drake
+
+  # Chemists
+  boyle lavoisier priestley dalton avogadro davy berzelius kekule mendeleev nobel
+  gibbs arrhenius haber pauling hodgkin franklin seaborg doudna
+
+  # Biologists, physicians & earth scientists
+  hippocrates galen vesalius harvey leeuwenhoek linnaeus jenner lyell darwin wallace
+  mendel pasteur koch wegener fleming mcclintock salk watson crick carson
+  goodall
 )
 
 names=(
@@ -49,7 +78,7 @@ names=(
 for ((i = 0; i < 64; i++)); do
   term=${terms[SRANDOM % ${#terms[@]}]}
   name=${names[SRANDOM % ${#names[@]}]}
-  directory="$void_root/$stamp.$term.$name"
+  directory="$void_root/$stamp.$name.$term"
   if mkdir "$directory" 2>/dev/null; then
     echo "$directory"
     exit 0
@@ -60,7 +89,7 @@ done
 combos=()
 for term in "${terms[@]}"; do
   for name in "${names[@]}"; do
-    combos+=("$term.$name")
+    combos+=("$name.$term")
   done
 done
 mapfile -t shuffled < <(printf '%s\n' "${combos[@]}" | shuf)
