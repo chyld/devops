@@ -29,3 +29,7 @@
 
 -- Replace SUPER+RETURN (was: Terminal) with Ghostty in a new Void directory.
 o.rebind("SUPER + RETURN", "Ghostty in new Void directory", "~/Scripts/ghostty-void")
+
+-- Replace PRINT (was: Screenshot via omarchy-capture-screenshot) with omasnap.
+o.rebind("PRINT", "Screenshot", "omasnap --editor overlay")
+
