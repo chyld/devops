@@ -37,11 +37,9 @@ alias cll="c && ll"
 alias clll="c && lll"
 alias cllll="c && llll"
 
-# Adding Scripts to $PATH
-case ":$PATH:" in
-  *":$HOME/Scripts:"*) ;;
-  *) export PATH="$HOME/Scripts:$PATH" ;;
-esac
+# ENV vars
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$HOME/Scripts:$PATH"
 
 # Create temp directory
 v() {
